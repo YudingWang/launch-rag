@@ -1,5 +1,5 @@
 # Python virtual environment
-venv_yt_rag/
+venv_launch_rag/
 __pycache__/
 *.pyc
 *.pyo

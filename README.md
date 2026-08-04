@@ -1,16 +1,8 @@
-# RAG AI Agent Backend
+# Launch RAG
 
-A minimal, production-ready FastAPI backend demonstrating **Retrieval-Augmented Generation (RAG)** with vector similarity search. Built for educational purposes and easy frontend integration.
+A minimal FastAPI backend demonstrating **Retrieval-Augmented Generation (RAG)** with vector similarity search. This is YudingWang's version of the project, customized for local development, Supabase, OpenAI/Anthropic, and easy frontend integration.
 
-📹 Full YouTube Guide: [Youtube link](https://www.youtube.com/watch?v=ZREt9MAozho&list=PLE9hy4A7ZTmpGq7GHf5tgGFWh2277AeDR&index=24)
-
-🚀 X Post: [X link](https://x.com/ShenSeanChen/status/1964074873296388546)
-
-💡 Try the RAG AI Agent: [App link](https://yt-rag-431569812034.us-east1.run.app/chat)
-
-☕️ Buy me a coffee: [Cafe Latte](https://buy.stripe.com/5kA176bA895ggog4gh)
-
-🤖️ Discord: [Invite link](https://discord.com/invite/TKKPzZheua)
+GitHub: [YudingWang/launch-rag](https://github.com/YudingWang/launch-rag)
 
 ## 🎯 Features
 
@@ -25,7 +17,7 @@ A minimal, production-ready FastAPI backend demonstrating **Retrieval-Augmented 
 ## 🏗️ Architecture
 
 ```
-yt-rag/
+launch-rag/
 ├── app/
 │   ├── core/           # Infrastructure (config, database)
 │   ├── models/         # Pydantic data models
@@ -42,7 +34,7 @@ yt-rag/
 
 ### Prerequisites
 
-- Python 3.11+
+- Python 3.9+ (3.11 recommended)
 - Supabase account
 - OpenAI API key
 - Anthropic API key (optional, for Claude)
@@ -51,12 +43,12 @@ yt-rag/
 
 ```bash
 # Clone the repository
-git clone https://github.com/ShenSeanChen/yt-rag.git
-cd yt-rag
+git clone https://github.com/YudingWang/launch-rag.git
+cd launch-rag
 
 # Create virtual environment
-python3.11 -m venv venv_yt_rag
-source venv_yt_rag/bin/activate  # On Windows: venv_yt_rag\Scripts\activate
+python3 -m venv venv_launch_rag
+source venv_launch_rag/bin/activate  # On Windows: venv_launch_rag\Scripts\activate
 
 # Install dependencies
 pip install -r requirements.txt
@@ -77,7 +69,6 @@ pip install -r requirements.txt
 2. Create account/sign in → **API Keys** → Create new key
 3. Copy the key (starts with `sk-...`)
 
-If you meet issues accessing overseas services due to the lack of a Visa or Mastercard, please check out [the alternative version](https://github.com/ZhaoYi-10-13/Gary-Agent-RAG) of this repository. That version uses Chinese APIs to ensure the project runs smoothly (Supabase is still required, but the free tier fully covers this project).
 
 ### Step 3: Configure Environment
 
@@ -93,8 +84,8 @@ nano .env  # or use your preferred editor
 ```env
 # Supabase Configuration
 SUPABASE_URL=https://your-project-ref.supabase.co
-SUPABASE_ANON_KEY=your_anon_key_here
-SUPABASE_SERVICE_ROLE_KEY=your_service_role_key_here
+SUPABASE_PUBLISHABLE_KEY=sb_publishable_your_key_here
+SUPABASE_SECRET_KEY=sb_secret_your_key_here
 
 # OpenAI Configuration (using latest models)
 OPENAI_API_KEY=sk-your_openai_key_here
@@ -230,10 +221,10 @@ Adjust in `app/core/config.py`:
 
 ```bash
 # Build image
-docker build -t yt-rag .
+docker build -t launch-rag .
 
 # Run container
-docker run -p 8080:8080 --env-file .env yt-rag
+docker run -p 8080:8080 --env-file .env launch-rag
 ```
 
 ## 🔮 NextJS Frontend Integration
@@ -247,7 +238,7 @@ import { createClient } from '@supabase/supabase-js'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 )
 
 // API calls to your backend
@@ -268,7 +259,7 @@ When adding Google authentication:
 ## 📁 Project Structure
 
 ```
-yt-rag/
+launch-rag/
 ├── app/
 │   ├── core/
 │   │   ├── config.py      # Environment & settings
@@ -326,19 +317,11 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 🙋‍♂️ Support
 
 - 📚 **Documentation**: Check the `/docs` endpoint when running
-- 🐛 **Issues**: [GitHub Issues](https://github.com/ShenSeanChen/yt-rag/issues)
-- 💬 **Discussions**: [GitHub Discussions](https://github.com/ShenSeanChen/yt-rag/discussions)
+- 🐛 **Issues**: [GitHub Issues](https://github.com/YudingWang/launch-rag/issues)
+- 💬 **Discussions**: [GitHub Discussions](https://github.com/YudingWang/launch-rag/discussions)
 
 ---
 
-**Built with ❤️ for the developer community**
+**Maintained by [YudingWang](https://github.com/YudingWang)**
 
 *This project demonstrates modern RAG architecture patterns and is perfect for learning, prototyping, or building production applications.*
-
-## 💖 Support / Sponsors
-
-If my open-source work saves you time, consider [**becoming a sponsor**](https://github.com/sponsors/ShenSeanChen). It keeps these repos maintained, documented, and free.
-
-[![Sponsor @ShenSeanChen](https://img.shields.io/badge/Sponsor-%E2%9D%A4-db61a2?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/ShenSeanChen)
-
-<!-- sponsors --><!-- sponsors -->

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright 2024
-# Directory: yt-rag/check_dimensions.py
+# Directory: launch-rag/check_dimensions.py
 
 """
 Quick script to check embedding dimensions in the database.
@@ -18,7 +18,7 @@ def check_embedding_dimensions():
     
     # Initialize Supabase client
     supabase_url = os.getenv("SUPABASE_URL")
-    supabase_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY")
+    supabase_key = os.getenv("SUPABASE_SECRET_KEY") or os.getenv("SUPABASE_SERVICE_ROLE_KEY")
     
     if not supabase_url or not supabase_key:
         print("❌ Missing Supabase credentials in .env file")

@@ -1,5 +1,5 @@
 # Copyright 2024
-# Directory: yt-rag/app/services/embedding.py
+# Directory: launch-rag/app/services/embedding.py
 
 """
 Embedding service for generating text embeddings using OpenAI.

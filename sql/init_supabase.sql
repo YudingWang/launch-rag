@@ -1,5 +1,5 @@
 -- Copyright 2024
--- Directory: yt-rag/sql/init_supabase.sql
+-- Directory: launch-rag/sql/init_supabase.sql
 -- 
 -- Complete Supabase Database Setup for RAG Application
 -- Run this script on a FRESH Supabase project
@@ -207,8 +207,8 @@ SELECT '🎉 SUCCESS! Your Supabase database is ready for RAG!' as final_result;
 -- 
 -- 1. Update your .env file with Supabase credentials:
 --    SUPABASE_URL=https://your-project.supabase.co
---    SUPABASE_ANON_KEY=your_anon_key
---    SUPABASE_SERVICE_ROLE_KEY=your_service_key
+--    SUPABASE_PUBLISHABLE_KEY=your_publishable_key
+--    SUPABASE_SECRET_KEY=your_secret_key
 --    OPENAI_API_KEY=your_openai_key
 -- 
 -- 2. Start your FastAPI backend:

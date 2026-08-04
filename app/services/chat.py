@@ -1,5 +1,5 @@
 # Copyright 2024
-# Directory: yt-rag/app/services/chat.py
+# Directory: launch-rag/app/services/chat.py
 
 """
 Chat completion service for generating RAG responses.
@@ -33,6 +33,11 @@ class ChatService:
             raise ValueError(f"Unsupported AI provider: {self.provider}")
         
         logger.info(f"Initialized chat service with {self.provider} ({self.model})")
+
+    def _supports_custom_temperature(self) -> bool:
+        """Return False for OpenAI models that only accept the default temperature."""
+        model = self.model.lower()
+        return not model.startswith(("gpt-5", "o1", "o3", "o4"))
     
     async def generate_answer(self, query: str, context_blocks: List[Dict[str, Any]]) -> str:
         """
@@ -73,15 +78,30 @@ class ChatService:
 
         try:
             if self.provider == "openai":
-                response = self.client.chat.completions.create(
-                    model=self.model,
-                    messages=[
+                request_params = {
+                    "model": self.model,
+                    "messages": [
                         {"role": "system", "content": system_prompt},
                         {"role": "user", "content": user_prompt}
                     ],
-                    temperature=settings.temperature,
-                    max_tokens=1000
-                )
+                    "max_completion_tokens": 1000,
+                }
+
+                if self._supports_custom_temperature():
+                    request_params["temperature"] = settings.temperature
+
+                try:
+                    response = self.client.chat.completions.create(**request_params)
+                except openai.BadRequestError as e:
+                    if getattr(e, "param", None) != "temperature":
+                        raise
+                    logger.warning(
+                        "Model %s rejected custom temperature; retrying with default temperature",
+                        self.model,
+                    )
+                    request_params.pop("temperature", None)
+                    response = self.client.chat.completions.create(**request_params)
+
                 answer = response.choices[0].message.content
                 
             elif self.provider == "anthropic":

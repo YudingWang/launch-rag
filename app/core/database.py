@@ -1,5 +1,5 @@
 # Copyright 2024
-# Directory: yt-rag/app/core/database.py
+# Directory: launch-rag/app/core/database.py
 
 """
 Database connection and schema management using Supabase SDK.
@@ -29,13 +29,13 @@ class Database:
             # Regular client with anon key (for future frontend compatibility)
             self.supabase = create_client(
                 settings.supabase_url,
-                settings.supabase_anon_key
+                settings.supabase_publishable_key
             )
             
             # Admin client with service role key (for backend operations)
             self._admin_client = create_client(
                 settings.supabase_url,
-                settings.supabase_service_role_key
+                settings.supabase_secret_key
             )
             
             logger.info("Supabase clients initialized successfully")

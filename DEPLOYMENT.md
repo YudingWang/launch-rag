@@ -11,8 +11,8 @@ Go to your Cloud Run service and set these environment variables:
 ```bash
 # Required Supabase Configuration
 SUPABASE_URL=your_supabase_url_here
-SUPABASE_ANON_KEY=your_supabase_anon_key_here  
-SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key_here
+SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key_here
+SUPABASE_SECRET_KEY=your_supabase_secret_key_here
 
 # Required OpenAI Configuration
 OPENAI_API_KEY=your_openai_api_key_here
@@ -28,12 +28,12 @@ LOG_LEVEL=INFO
 ### 2. Deploy with Environment Variables via CLI
 
 ```bash
-gcloud run deploy yt-rag \
+gcloud run deploy launch-rag \
   --source . \
   --platform managed \
   --region us-east1 \
   --allow-unauthenticated \
-  --set-env-vars="SUPABASE_URL=your_url,SUPABASE_ANON_KEY=your_key,SUPABASE_SERVICE_ROLE_KEY=your_service_key,OPENAI_API_KEY=your_openai_key,OPENAI_EMBED_MODEL=text-embedding-3-small,OPENAI_CHAT_MODEL=gpt-4o,AI_PROVIDER=openai,ENVIRONMENT=production,LOG_LEVEL=INFO" \
+  --set-env-vars="SUPABASE_URL=your_url,SUPABASE_PUBLISHABLE_KEY=your_publishable_key,SUPABASE_SECRET_KEY=your_secret_key,OPENAI_API_KEY=your_openai_key,OPENAI_EMBED_MODEL=text-embedding-3-small,OPENAI_CHAT_MODEL=gpt-4o,AI_PROVIDER=openai,ENVIRONMENT=production,LOG_LEVEL=INFO" \
   --timeout=300 \
   --memory=1Gi \
   --cpu=1 \
@@ -44,7 +44,7 @@ gcloud run deploy yt-rag \
 ### 3. Alternative: Use Cloud Console
 
 1. Go to [Cloud Run Console](https://console.cloud.google.com/run)
-2. Click on your `yt-rag` service
+2. Click on your `launch-rag` service
 3. Click "Edit & Deploy New Revision"
 4. Go to "Variables & Secrets" tab
 5. Add the environment variables listed above

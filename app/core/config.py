@@ -1,5 +1,5 @@
 # Copyright 2024
-# Directory: yt-rag/app/core/config.py
+# Directory: launch-rag/app/core/config.py
 
 """
 Configuration management for the RAG application.
@@ -9,7 +9,7 @@ Handles environment variables and application settings.
 import os
 from typing import Literal
 from pydantic_settings import BaseSettings
-from pydantic import Field
+from pydantic import AliasChoices, Field
 
 
 class Settings(BaseSettings):
@@ -17,8 +17,14 @@ class Settings(BaseSettings):
     
     # Supabase Configuration
     supabase_url: str = Field(..., env="SUPABASE_URL")
-    supabase_anon_key: str = Field(..., env="SUPABASE_ANON_KEY")
-    supabase_service_role_key: str = Field(..., env="SUPABASE_SERVICE_ROLE_KEY")
+    supabase_publishable_key: str = Field(
+        ...,
+        validation_alias=AliasChoices("SUPABASE_PUBLISHABLE_KEY", "SUPABASE_ANON_KEY"),
+    )
+    supabase_secret_key: str = Field(
+        ...,
+        validation_alias=AliasChoices("SUPABASE_SECRET_KEY", "SUPABASE_SERVICE_ROLE_KEY"),
+    )
     
     # AI Provider Configuration
     ai_provider: Literal["openai", "anthropic"] = Field(default="openai", env="AI_PROVIDER")

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright 2024
-# Directory: yt-rag/verify_rag.py
+# Directory: launch-rag/verify_rag.py
 
 """
 Script to prove we're doing real RAG with vector similarity search.
@@ -25,7 +25,7 @@ async def prove_real_rag():
     
     # Initialize Supabase client
     supabase_url = os.getenv("SUPABASE_URL")
-    supabase_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY")
+    supabase_key = os.getenv("SUPABASE_SECRET_KEY") or os.getenv("SUPABASE_SERVICE_ROLE_KEY")
     
     if not supabase_url or not supabase_key:
         print("❌ Missing Supabase credentials")

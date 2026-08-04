@@ -1,5 +1,5 @@
 # Copyright 2024
-# Directory: yt-rag/app/main.py
+# Directory: launch-rag/app/main.py
 
 """
 FastAPI application for RAG (Retrieval-Augmented Generation) backend.
@@ -58,8 +58,8 @@ async def lifespan(app: FastAPI):
 
 # Create FastAPI application
 app = FastAPI(
-    title="RAG AI Agent Backend",
-    description="A minimal, production-ready FastAPI backend demonstrating Retrieval-Augmented Generation (RAG) with vector similarity search.",
+    title="Launch RAG Backend",
+    description="YudingWang's FastAPI backend for Retrieval-Augmented Generation (RAG) with vector similarity search.",
     version="1.0.0",
     lifespan=lifespan
 )
@@ -70,7 +70,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:3000",  # NextJS default
         "http://localhost:3001",  # Alternative port
-        "https://yt-rag.vercel.app",  # Production frontend
+        "https://launch-rag.vercel.app",  # Production frontend
         "*"  # Allow all for development (remove in production)
     ],
     allow_credentials=True,
@@ -98,7 +98,7 @@ async def favicon():
 async def root():
     """Root endpoint with API information."""
     return {
-        "message": "Welcome to RAG AI Agent Backend",
+        "message": "Welcome to Launch RAG Backend",
         "version": "1.0.0",
         "docs": "/docs",
         "endpoints": {

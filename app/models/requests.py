@@ -1,5 +1,5 @@
 # Copyright 2024
-# Directory: yt-rag/app/models/requests.py
+# Directory: launch-rag/app/models/requests.py
 
 """
 Request models for the RAG API endpoints.

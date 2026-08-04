@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright 2024
-# Directory: yt-rag/test_setup.py
+# Directory: launch-rag/test_setup.py
 
 """
 Test script to verify RAG backend setup is working correctly.
@@ -14,6 +14,21 @@ from pathlib import Path
 
 # Add the app directory to Python path
 sys.path.insert(0, str(Path(__file__).parent))
+
+
+def is_placeholder(value: str) -> bool:
+    """Return True for empty or template environment values."""
+    if not value:
+        return True
+
+    placeholder_markers = (
+        "your_",
+        "your-",
+        "your-project-ref",
+        "your-project",
+    )
+    return any(marker in value for marker in placeholder_markers)
+
 
 async def test_setup():
     """Test the complete RAG setup."""
@@ -34,13 +49,13 @@ async def test_setup():
         
         # Check required environment variables
         required_vars = [
-            'SUPABASE_URL', 'SUPABASE_ANON_KEY', 'SUPABASE_SERVICE_ROLE_KEY',
+            'SUPABASE_URL', 'SUPABASE_PUBLISHABLE_KEY', 'SUPABASE_SECRET_KEY',
             'OPENAI_API_KEY'
         ]
         
         missing_vars = []
         for var in required_vars:
-            if not os.getenv(var) or os.getenv(var) == f"your_{var.lower()}_here":
+            if is_placeholder(os.getenv(var, "")):
                 missing_vars.append(var)
         
         if missing_vars:
@@ -112,7 +127,7 @@ async def test_setup():
         
     except Exception as e:
         print(f"   ❌ Setup test failed: {e}")
-        print("   💡 Check the error message above and refer to QUICKSTART.md")
+        print("   💡 Check the error message above and refer to README.md")
         return False
 
 
@@ -136,7 +151,7 @@ async def main():
         sys.exit(0)
     else:
         print("\n❌ Setup incomplete. Please fix the issues above and try again.")
-        print("📖 Refer to QUICKSTART.md for detailed setup instructions.")
+        print("📖 Refer to README.md for detailed setup instructions.")
         sys.exit(1)
 
 

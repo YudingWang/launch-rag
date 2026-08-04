@@ -584,7 +584,7 @@
                     <br>
                     <div style="background: var(--bg-secondary); padding: 20px; border-radius: 12px; text-align: left;">
                         <h4 style="margin-bottom: 10px;">Current Configuration:</h4>
-                        <p><strong>API Endpoint:</strong> http://localhost:8000</p>
+                        <p><strong>API Endpoint:</strong> <span id="apiEndpointText"></span></p>
                         <p><strong>Embedding Model:</strong> text-embedding-3-small</p>
                         <p><strong>Chat Model:</strong> gpt-4o</p>
                         <p><strong>Top-K Results:</strong> 6</p>
@@ -614,6 +614,7 @@
         const documentsContainer = document.getElementById('documentsContainer');
         const saveBtn = document.getElementById('saveBtn');
         const notification = document.getElementById('notification');
+        const apiEndpointText = document.getElementById('apiEndpointText');
 
         let documents = [];
         let currentTab = 'documents';
@@ -622,6 +623,7 @@
         init();
 
         async function init() {
+            apiEndpointText.textContent = API_BASE_URL;
             await checkHealth();
             await loadDocuments();
             messageInput.focus();
